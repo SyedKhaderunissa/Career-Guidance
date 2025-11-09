@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Career Guidance Portal</title>
+</head>
+<body>
+
+<header>
+  <h1>CareerGuide</h1>
+  <nav>
+    <button onclick="scrollToSection('hero')">Home</button>
+    <button onclick="scrollToSection('colleges')">Explore</button>
+    <button onclick="openTest()">Aptitude Test</button>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <h2>Find the Best Colleges for Your Future</h2>
+  <p>Compare top institutions, eligibility, and placements — all in one place.</p>
+</section>
+
+<div class="filters">
+  <input type="text" id="searchInput" placeholder="Search college..." oninput="filterColleges()">
+  <select id="locationFilter" onchange="filterColleges()">
+    <option value="all">All Locations</option>
+    <option value="India">India</option>
+    <option value="Abroad">Abroad</option>
+  </select>
+  <select id="rankFilter" onchange="filterColleges()">
+    <option value="all">Any Rank</option>
+    <option value="50">Top 50</option>
+    <option value="100">Top 100</option>
+  </select>
+</div>
+
+<section id="colleges" class="college-list"></section>
+
+<!-- Modal -->
+<div class="modal" id="collegeModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <p><strong>Location:</strong> <span id="modalLoc"></span></p>
+    <p><strong>Rank:</strong> <span id="modalRank"></span></p>
+    <p><strong>Fee:</strong> ₹<span id="modalFee"></span></p>
+  </div>
+</div>
+
+<footer>
+  © 2025 CareerGuide | Built for Students & Parents
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
